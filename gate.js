@@ -52,7 +52,12 @@
    })}finally{db.close()}
  }
  el('forgetReader').onclick=async()=>{
-   try{await stored('delete');await caches.delete(bookCache)}catch{el('packageStatus').textContent='Clear this site’s storage in the browser to remove the saved key.';return}
+   try{
+     window.stopHomeSync?.();
+     await LaunchpadHome.erase();
+     await caches.delete(bookCache);
+     if(navigator.serviceWorker)(await navigator.serviceWorker.getRegistration())?.periodicSync?.unregister('launchpad-home').catch(()=>{})
+   }catch{el('packageStatus').textContent='Clear this site’s storage in the browser to remove the saved key.';return}
    location.replace(scope)
  };
  async function derive(input,kind){
@@ -69,6 +74,7 @@
    catch{throw Error('code')}
  }
  function message(e){
+   if(e.message==='cache')return 'The saved shelf could not open. Reopen Launchpad in this browser profile and use your original family code.';
    return e.message==='code'?'Check the family code and try again.':'Choose the complete Launchpad-Family.bin file from Downloads.'
  }
  async function download(input,status,button){
@@ -119,13 +125,23 @@
      }
      document.documentElement.style.setProperty('--stockRocket',artwork(art.rocket));
      document.documentElement.style.setProperty('--stockBooks',artwork(art.books));
-     window.PACK=pack;
+     let previous=null;
+     if(window.indexedDB){
+       const linked=await LaunchpadHome.get('link').catch(()=>null);
+       if(linked){
+         try{previous=await LaunchpadHome.saved(key)}catch{}
+         if(!previous)throw Error('cache')
+       }
+     }
+     window.PACK=previous?.pack||pack;
+     const home=window.prepareHomeSync(key,previous?.version||'',registering);
      const main=document.querySelector('main');main.className='';
      document.querySelector('header').className='';
      const script=document.createElement('script');script.src='./reader.js';
      script.onload=async()=>{
        ready=ready&&!!(await registering);
        window.updateAppearance();
+       home.start();
        if(persistFailed)notify('Enter your code next time. This browser blocked saving it.');
        else if(ready&&!saved)notify('Your books are ready offline.');
        else if(!ready)notify('Stay online to use this browser.')

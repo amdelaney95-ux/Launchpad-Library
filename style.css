@@ -531,6 +531,19 @@ html[data-mode=dark] :focus-visible{outline-color:#f7ca77}
 .gateText .androidLink{font-size:15px;margin-top:17px;min-height:34px;color:var(--blue)}
 .gateText .androidLink:hover{text-decoration:underline}
 .gateText a{color:var(--blue);font-weight:850;text-underline-offset:3px}
+#webSync{position:relative}
+#webSync:after{content:"";position:absolute;width:9px;height:9px;border:2px solid var(--paper);bottom:-1px;right:-1px;border-radius:100%;background:#8992ae}
+#webSync[data-state=ready]:after{background:#36ba85}
+#webSync:is([data-state=busy],[data-state=setup]):after{background:#f3b339}
+#homePanel{width:min(92vw,490px);padding:25px}
+#homePanel h2{font-size:28px}
+#homePanel p{margin:13px 0;line-height:1.45}
+#homePanel #homeStatus{color:var(--blue);font-weight:800}
+#homeLast{font-size:14px}
+#homeForm{margin:18px 0;border-block:1px solid var(--border);padding:16px 0}
+#homeForm label{font-weight:800}
+#homeHost{display:block;margin-top:7px;padding:11px;border-radius:12px;font:700 16px Nunito;width:100%;background:var(--field,#fff);border:1px solid var(--border)}
+#homeForm .btn{width:100%}
 .pick{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:2px}
 .gateText .pick .btn{padding:0 13px;font-size:14px;min-height:40px;flex-shrink:0}
 .pick small{color:var(--sub);font-size:13px;overflow-wrap:anywhere}

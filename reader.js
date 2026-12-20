@@ -108,6 +108,7 @@ function head(){
    options.className='round appearanceTools';options.title='Install and downloads';options.setAttribute('aria-label',options.title);
    options.innerHTML=icon('download',21);options.onclick=window.launchpadDownloads;
    group.replaceChildren(options)
+   if(window.launchpadSyncButton)group.prepend(window.launchpadSyncButton())
  }
  group.insertAdjacentHTML('beforeend',appearanceButton());window.updateAppearance();
  if(device){
@@ -316,6 +317,9 @@ function checkShelf(first=false){
  shelfVersion=version;
  if(!raw)return;
  const next=JSON.parse(raw);
+ replaceShelf(next,first)
+}
+function replaceShelf(next,first=false){
  const added=next.stories.filter(s=>!story(s.id));
  loadedPictures.clear();pack=db=next;
  if(first)return;
@@ -325,6 +329,14 @@ function checkShelf(first=false){
  library();
  if(editing&&$('#search')){$('#search').focus({preventScroll:true});$('#search').setSelectionRange(caret,caret)}
  notify(added.length===1?'New story · '+added[0].title:added.length?added.length+' new stories saved':'Story shelf updated')
+}
+if(window.launchpadDownloads){
+ let pending=null;
+ window.applyHomeShelf=next=>{
+   if(reader.open){pending=next;return}
+   pending=null;window.PACK=next;replaceShelf(next)
+ };
+ reader.addEventListener('close',()=>{if(pending)window.applyHomeShelf(pending)})
 }
 if(pack){
  if(device){checkShelf(true);setInterval(checkShelf,2000)}

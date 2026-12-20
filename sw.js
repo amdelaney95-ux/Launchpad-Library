@@ -1,8 +1,17 @@
 'use strict';
+importScripts('./home.js');
 const prefix='lp-shell-'+self.registration.scope;
-const current=prefix+'b58516a536011992';
-const files=['index.html','style.css','gate.js','reader.js','app.webmanifest','icon-192.png','icon-512.png','nunito.woff2','fredoka.woff2'];
+const current=prefix+'373ec0e680742d7b';
+const files=['index.html','style.css','gate.js','home.js','home-ui.js','reader.js','app.webmanifest','icon-192.png','icon-512.png','nunito.woff2','fredoka.woff2'];
 const locationOf=file=>new URL(file,self.registration.scope).href;
+self.addEventListener('periodicsync',event=>{
+ if(event.tag!=='launchpad-home')return;
+ event.waitUntil((async()=>{
+   if((await self.clients.matchAll({type:'window'})).some(c=>c.visibilityState==='visible'))return;
+   const key=await LaunchpadHome.get('reader');
+   if(key)await LaunchpadHome.sync(key,null)
+ })().catch(()=>{}))
+});
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(current);
  await cache.addAll(files.map(file=>new Request(locationOf(file),{cache:'reload'})));

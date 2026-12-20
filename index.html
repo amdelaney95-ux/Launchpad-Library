@@ -68,9 +68,24 @@
 <input id="appKey" type="password" autocomplete="off" required spellcheck="false" maxlength="64">
 <button class="btn dark">Download Android APK</button>
 <p class="gateStatus" id="packageStatus" role="status"></p></form>
-<hr><p>This web edition is an offline copy of the approved books. It doesn’t sync with Parent Studio.</p>
+<hr><p>Use the Wi-Fi button on the shelf to connect to Parent Studio. Approved changes arrive at home and stay available offline.</p>
 <button class="textBtn btn" id="forgetReader">Lock and forget this device</button>
-<p>To load a newer family file, lock the reader and choose the new file on the opening screen.</p>
+<p>Forgetting removes the saved library and its home connection from this browser.</p>
 </dialog>
+<dialog id="homePanel" aria-labelledby="homeHeading">
+<div class="heading"><h2 id="homeHeading">Home Wi-Fi sync</h2><button class="round pale" id="exitHome" aria-label="Close sync settings">✕</button></div>
+<p id="homeStatus" role="status" aria-live="polite"></p>
+<p id="homeLast"></p>
+<form id="homeForm">
+<label for="homeHost">Home PC address</label>
+<input id="homeHost" inputmode="decimal" required spellcheck="false" autocomplete="off" maxlength="15" placeholder="Enter the address from Parent Studio">
+<p>Find the address on your PC under <b>Parent Studio → Tablets</b>. Connect on home Wi-Fi and allow local network access if your browser asks.</p>
+<button id="homeConnect" type="submit" class="btn coral">Connect to PC</button>
+</form>
+<p id="homeDetails">Launchpad checks for approved stories when you open it and every 30 seconds while in use. Books stay available offline.</p>
+<button type="button" class="btn pale" id="homePause" hidden>Pause automatic sync</button>
+</dialog>
+<script src="./home.js"></script>
+<script src="./home-ui.js"></script>
 <script src="./gate.js"></script>
 </body></html>
